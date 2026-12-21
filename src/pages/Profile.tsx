@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { signOut } from 'firebase/auth'
 import { isDemo, leaveDemo } from '../lib/demo/mode'
 import { collection, getDocs, query, where } from '../lib/firestore'
-import { Camera, Clock, GlassWater, Lock, LogOut, Pencil, Users, Warehouse, Wine as WineIcon } from 'lucide-react'
+import { BookOpen, Camera, Clock, GlassWater, Lock, LogOut, Pencil, Users, Warehouse, Wine as WineIcon } from 'lucide-react'
 import { auth, db } from '../lib/firebase'
 import { getFriendCellar, getProfile, read, updateProfileDoc, uploadAvatar } from '../lib/db'
 import { computeBadges, computeStats } from '../lib/stats'
@@ -155,6 +155,7 @@ export function Profile() {
           )}
         </>
       )}
+      {isMe && <Link to="/welcome" className="btn btn-ghost w-full text-ink/60"><BookOpen size={16} /> How WineCellar works</Link>}
       {isMe && <EditProfile open={editOpen} onClose={() => setEditOpen(false)} />}
     </div>
   )

@@ -14,6 +14,7 @@ import { Friends } from './pages/Friends'
 import { Profile } from './pages/Profile'
 import { StoreDetail } from './pages/StoreDetail'
 import { ProducerDetail } from './pages/ProducerDetail'
+import { Welcome } from './pages/Welcome'
 
 function Gate() {
   const { user, authReady, profile } = useApp()
@@ -34,6 +35,7 @@ function Gate() {
         <Route path="checkins/:checkinId/edit" element={<EditCheckin />} />
         <Route path="cellar" element={<Cellar />} />
         <Route path="friends" element={<Friends />} />
+        <Route path="welcome" element={<Welcome />} />
         <Route path="profile" element={<Profile />} />
         <Route path="u/:uid" element={<Profile />} />
         <Route path="stores/:id" element={<StoreDetail />} />

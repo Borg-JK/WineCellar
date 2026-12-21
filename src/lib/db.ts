@@ -40,7 +40,7 @@ export async function createProfile(uid: string, displayName: string, username: 
   await batch.commit()
 }
 
-export async function updateProfileDoc(uid: string, data: Partial<Pick<UserProfile, 'displayName' | 'bio' | 'photoURL' | 'shareHistory' | 'shareCellar'>>) {
+export async function updateProfileDoc(uid: string, data: Partial<Pick<UserProfile, 'displayName' | 'bio' | 'photoURL' | 'shareHistory' | 'shareCellar' | 'guideSeen'>>) {
   await updateDoc(doc(db, 'users', uid), data)
 }
 

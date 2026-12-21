@@ -61,6 +61,8 @@ export interface UserProfile {
   shareHistory?: boolean
   /** Friends can see the bottles in your cellar. Missing means no. */
   shareCellar?: boolean
+  /** Set once the welcome tour has been opened, so it shows only once. */
+  guideSeen?: boolean
 }
 
 export interface Friendship {

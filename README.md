@@ -17,7 +17,8 @@ React + TypeScript + Vite + Tailwind, with Firebase (Auth, Firestore, Storage) a
 - **Wishlist** and a **Buy again** list.
 - **Profile**: every wine you've tasted (search and sort), taste profile and badges built from your check-ins. Under *Edit profile* you choose what friends see on yours: your history (on by default) and your cellar (off by default; prices and notes stay private).
 - **Store pages**: which wines were found where, and what you spent there.
-- Installable on a phone's home screen.
+- **Welcome tour** (`/welcome`): opens once for each new member, and again from the profile ("How WineCellar works"). Its last step explains how to put the app on your phone.
+- Installable on a phone's home screen. A card on the feed shows how (iPhone and Android; Android gets an Install button when Chrome offers one); "I've done this" hides it on that device, and it never shows when the app is opened from the home screen.
 
 ## Setup
 
