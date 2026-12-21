@@ -8,6 +8,7 @@ import { auth } from '../lib/firebase'
 import { createProfile } from '../lib/db'
 import { errMsg } from '../lib/util'
 import { useApp } from '../state/AppContext'
+import { startDemo } from '../lib/demo/mode'
 import { ErrorNote, Field, Spinner } from '../components/ui'
 
 function Shell({ children }: { children: React.ReactNode }) {
@@ -26,7 +27,8 @@ function Shell({ children }: { children: React.ReactNode }) {
 }
 
 export function Login() {
-  const [mode, setMode] = useState<'in' | 'up'>('in')
+  // Arriving from the preview's "Create your account" opens on sign-up.
+  const [mode, setMode] = useState<'in' | 'up'>(() => (new URLSearchParams(window.location.search).has('signup') ? 'up' : 'in'))
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [busy, setBusy] = useState(false)
@@ -63,6 +65,11 @@ export function Login() {
           {mode === 'in' ? 'Create an account' : 'I already have an account'}
         </button>
         {mode === 'in' && <button className="cursor-pointer text-ink/55" onClick={reset}>Forgot password?</button>}
+      </div>
+      <div className="mt-6 rounded-2xl bg-wine-50 p-4 text-center">
+        <p className="text-sm font-semibold text-wine-800">New here? Look around first.</p>
+        <p className="mt-0.5 text-sm text-ink/60">A short tour of WineCellar with sample wines and friends. No account needed.</p>
+        <button type="button" className="btn btn-primary mt-3 w-full" onClick={() => startDemo()}>Take the tour</button>
       </div>
     </Shell>
   )

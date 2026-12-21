@@ -1,7 +1,8 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { onAuthStateChanged, type User } from 'firebase/auth'
-import { collection, doc, limit, onSnapshot, orderBy, query, where } from 'firebase/firestore'
+import { collection, doc, limit, onSnapshot, orderBy, query, where } from '../lib/firestore'
 import { auth, db } from '../lib/firebase'
+import { DEMO_USER, isDemo } from '../lib/demo/mode'
 import { getProfile, read, syncVisibility } from '../lib/db'
 import type { CellarItem, Checkin, Friendship, Producer, Store, UserProfile, Wine, WishlistItem } from '../lib/types'
 import { isUsablePhoto, producerIdOf } from '../lib/util'
@@ -66,7 +67,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [cellar, setCellar] = useState<CellarItem[]>([])
   const [wishlist, setWishlist] = useState<WishlistItem[]>([])
 
-  useEffect(() => onAuthStateChanged(auth, (u) => { setUser(u); setAuthReady(true) }), [])
+  useEffect(() => {
+    // The "Take the tour" preview: the sample account, no Firebase sign-in.
+    if (isDemo()) { setUser(DEMO_USER); setAuthReady(true); return }
+    return onAuthStateChanged(auth, (u) => { setUser(u); setAuthReady(true) })
+  }, [])
 
   const uid = user?.uid
   useEffect(() => {

@@ -1,0 +1,44 @@
+// Types for demoFirestore.js: the same names as firebase/firestore, loosely typed —
+// src/lib/firestore.ts gives callers firebase's own signatures.
+export declare const addDoc: (...args: any[]) => any
+export declare const and: (...args: any[]) => any
+export declare const arrayRemove: (...args: any[]) => any
+export declare const arrayUnion: (...args: any[]) => any
+export declare const autoId: (...args: any[]) => any
+export declare const collection: (...args: any[]) => any
+export declare const collectionGroup: (...args: any[]) => any
+export declare const configureDemoStore: (...args: any[]) => any
+export declare const connectFirestoreEmulator: (...args: any[]) => any
+export declare const deleteDoc: (...args: any[]) => any
+export declare const deleteField: (...args: any[]) => any
+export declare const doc: (...args: any[]) => any
+export declare const documentId: (...args: any[]) => any
+export declare const enableIndexedDbPersistence: (...args: any[]) => any
+export declare const enableMultiTabIndexedDbPersistence: (...args: any[]) => any
+export declare const endAt: (...args: any[]) => any
+export declare const endBefore: (...args: any[]) => any
+export declare const getCountFromServer: (...args: any[]) => any
+export declare const getDoc: (...args: any[]) => any
+export declare const getDocFromCache: (...args: any[]) => any
+export declare const getDocFromServer: (...args: any[]) => any
+export declare const getDocs: (...args: any[]) => any
+export declare const getDocsFromServer: (...args: any[]) => any
+export declare const getFirestore: (...args: any[]) => any
+export declare const increment: (...args: any[]) => any
+export declare const initializeFirestore: (...args: any[]) => any
+export declare const limit: (...args: any[]) => any
+export declare const limitToLast: (...args: any[]) => any
+export declare const onSnapshot: (...args: any[]) => any
+export declare const or: (...args: any[]) => any
+export declare const orderBy: (...args: any[]) => any
+export declare const query: (...args: any[]) => any
+export declare const resetDemoStore: (...args: any[]) => any
+export declare const runTransaction: (...args: any[]) => any
+export declare const serverTimestamp: (...args: any[]) => any
+export declare const setDoc: (...args: any[]) => any
+export declare const startAfter: (...args: any[]) => any
+export declare const startAt: (...args: any[]) => any
+export declare const updateDoc: (...args: any[]) => any
+export declare const where: (...args: any[]) => any
+export declare const writeBatch: (...args: any[]) => any
+export { Timestamp } from 'firebase/firestore'

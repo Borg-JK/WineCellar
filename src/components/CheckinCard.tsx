@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
-import { collection, onSnapshot, orderBy, query } from 'firebase/firestore'
+import { collection, onSnapshot, orderBy, query } from '../lib/firestore'
 import { GlassWater, Lock, MapPin, Pencil, MessageCircle, RotateCcw, Send, ShoppingBag, Trash2, Utensils, Wine as WineIcon } from 'lucide-react'
 import { db } from '../lib/firebase'
 import { addComment, deleteCheckin, deleteComment, read, toggleCheers } from '../lib/db'

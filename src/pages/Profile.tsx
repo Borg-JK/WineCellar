@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { signOut } from 'firebase/auth'
-import { collection, getDocs, query, where } from 'firebase/firestore'
+import { isDemo, leaveDemo } from '../lib/demo/mode'
+import { collection, getDocs, query, where } from '../lib/firestore'
 import { Camera, Clock, GlassWater, Lock, LogOut, Pencil, Users, Warehouse, Wine as WineIcon } from 'lucide-react'
 import { auth, db } from '../lib/firebase'
 import { getFriendCellar, getProfile, read, updateProfileDoc, uploadAvatar } from '../lib/db'
@@ -87,7 +88,7 @@ export function Profile() {
         <div className="flex gap-2">
           <button className="btn btn-outline flex-1 whitespace-nowrap" onClick={() => setEditOpen(true)}><Pencil size={16} /> Edit profile</button>
           <Link to="/friends" aria-label={`Friends: ${friendIds.length}`} className="btn btn-outline whitespace-nowrap"><Users size={16} /> {friendIds.length}</Link>
-          <button className="btn btn-ghost !px-3" aria-label="Log out" title="Log out" onClick={() => signOut(auth)}><LogOut size={18} /></button>
+          <button className="btn btn-ghost !px-3" aria-label="Log out" title="Log out" onClick={() => (isDemo() ? leaveDemo() : signOut(auth))}><LogOut size={18} /></button>
         </div>
       ) : <FriendButton other={person.id} />}
 

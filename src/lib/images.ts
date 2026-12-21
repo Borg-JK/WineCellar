@@ -1,5 +1,6 @@
 import { getDownloadURL, ref, uploadBytes, deleteObject } from 'firebase/storage'
 import { storage } from './firebase'
+import { isDemo } from './demo/mode'
 
 /** Formats every browser can show, so an original can be uploaded as-is when re-encoding fails. */
 const VIEWABLE = /^image\/(jpeg|png|webp|gif)$/
@@ -25,13 +26,26 @@ export async function compress(file: File, max = 1600, quality = 0.82): Promise<
 }
 
 export async function uploadImage(path: string, file: File, max = 1600) {
+  // The preview keeps photos in the browser: small, as a data URL, so they
+  // survive a reload of the tab and never reach Storage.
+  if (isDemo()) return blobToDataUrl(await compress(file, Math.min(max, 720), 0.72))
   const blob = await compress(file, max)
   const r = ref(storage, path)
   await uploadBytes(r, blob, { contentType: blob.type || 'image/jpeg' })
   return getDownloadURL(r)
 }
 
+function blobToDataUrl(blob: Blob): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onload = () => resolve(String(reader.result))
+    reader.onerror = () => reject(reader.error)
+    reader.readAsDataURL(blob)
+  })
+}
+
 export async function deleteImage(url: string) {
+  if (isDemo() || url.startsWith('data:')) return
   try {
     await deleteObject(ref(storage, url))
   } catch {

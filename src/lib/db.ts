@@ -2,7 +2,7 @@ import {
   addDoc, arrayRemove, arrayUnion, collection, deleteDoc, doc, getDoc, getDocs, increment, limit,
   query, serverTimestamp, setDoc, updateDoc, where, writeBatch,
   type DocumentData, type QueryDocumentSnapshot, type DocumentSnapshot,
-} from 'firebase/firestore'
+} from './firestore'
 import { db } from './firebase'
 import { deleteImage, uploadImage } from './images'
 import type {

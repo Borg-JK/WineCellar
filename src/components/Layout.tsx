@@ -3,6 +3,8 @@ import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-do
 import { ChevronLeft, Compass, Home, Plus, User, Users, Warehouse } from 'lucide-react'
 import { useApp } from '../state/AppContext'
 import { cx } from '../lib/util'
+import { isDemo } from '../lib/demo/mode'
+import { DemoBadge, DemoTour } from './DemoTour'
 
 const tab = ({ isActive }: { isActive: boolean }) =>
   cx('flex flex-1 flex-col items-center gap-0.5 py-2 text-[11px] font-medium transition', isActive ? 'text-wine-700' : 'text-ink/45')
@@ -28,10 +30,13 @@ export function Layout() {
           )}
           <Link to="/" className="font-display text-2xl font-bold tracking-tight text-wine-700">WineCellar</Link>
         </div>
+        <div className="flex items-center gap-2">
+        {isDemo() && <DemoBadge />}
         <Link to="/friends" className="relative inline-flex items-center gap-1.5 rounded-full bg-wine-50 px-3 py-1.5 text-sm font-semibold text-wine-700 hover:bg-wine-100">
           <Users size={18} /> Friends
           {pending > 0 && <span aria-label={`${pending} friend request${pending > 1 ? 's' : ''}`} className="absolute -right-1 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-wine-600 px-1 text-[10px] font-bold text-white">{pending}</span>}
         </Link>
+        </div>
       </header>
       <main ref={scroller} className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
         <div className="mx-auto max-w-xl px-4 pb-8"><Outlet /></div>
@@ -49,6 +54,7 @@ export function Layout() {
           <NavLink to="/profile" className={tab}><User size={22} />Profile</NavLink>
         </div>
       </nav>
+      {isDemo() && <DemoTour />}
     </div>
   )
 }
