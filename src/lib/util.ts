@@ -99,6 +99,16 @@ export function lastPurchase(wineId: string, cellar: CellarItem[], checkins: Che
   return null
 }
 
+/**
+ * The year you gave this wine last time, from your newest cellar entry or check-in that has one,
+ * by the glass included. The log form shows it instead of asking again.
+ */
+export function lastVintage(wineId: string, cellar: CellarItem[], checkins: Checkin[]) {
+  const all = [...cellar, ...checkins].filter((x) => x.wineId === wineId && x.vintage != null)
+  const newest = all.sort((a, b) => b.createdAt - a.createdAt)[0]
+  return newest?.vintage ?? null
+}
+
 export const errMsg = (e: unknown) => {
   const m = e instanceof Error ? e.message : String(e)
   if (m.includes('auth/invalid-credential')) return 'Wrong email or password.'

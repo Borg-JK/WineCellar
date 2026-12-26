@@ -1,9 +1,9 @@
 import { useState, type FormEvent } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
-import { ChevronDown, GlassWater, Lock, Minus, Pencil, Plus, RotateCcw, Warehouse, Wine as WineIcon, X } from 'lucide-react'
+import { Camera, ChevronDown, GlassWater, Lock, Minus, Pencil, Plus, RotateCcw, Warehouse, Wine as WineIcon, X } from 'lucide-react'
 import { addToCellar, canEditInPlace, createCheckin, updateCheckin } from '../lib/db'
 import { FLAVOUR_TAGS, OCCASIONS, type Checkin, type CheckinInput, type Serving } from '../lib/types'
-import { cx, errMsg, euro, fmtDay, lastPurchase, today } from '../lib/util'
+import { cx, errMsg, euro, fmtDay, lastPurchase, lastVintage, today } from '../lib/util'
 import { useApp, useMe } from '../state/AppContext'
 import { WineSearch } from './Explore'
 import { PhotoPicker } from '../components/PhotoPicker'
@@ -44,10 +44,13 @@ export function LogWine({ editing }: { editing?: Checkin } = {}) {
   const e0 = editing
   // Year, store and price of a new check-in start from your last purchase of this wine.
   const [last] = useState(() => (e0 ? null : lastPurchase(id, cellar, myCheckins)))
+  // A year you already gave for this wine is shown, not asked again; "Change" opens the field.
+  const [knownYear] = useState(() => (e0 ? null : lastVintage(id, cellar, myCheckins)))
+  const [changeYear, setChangeYear] = useState(false)
 
   const [rating, setRating] = useState(e0?.rating ?? 0)
   const [f, setF] = useState({
-    vintage: (e0 ?? last)?.vintage ? String((e0 ?? last)!.vintage) : '',
+    vintage: e0 ? (e0.vintage ? String(e0.vintage) : '') : knownYear ? String(knownYear) : '',
     drankAt: e0?.drankAt || today(),
     storeName: (e0 ?? last)?.storeName ?? '',
     price: (e0 ?? last)?.price != null ? String((e0 ?? last)!.price).replace('.', ',') : '',
@@ -72,6 +75,8 @@ export function LogWine({ editing }: { editing?: Checkin } = {}) {
   const [buyAgain, setBuyAgain] = useState(e0?.buyAgain ?? false)
   const [isPrivate, setIsPrivate] = useState(e0?.private ?? false)
   const [bottle, setBottle] = useState<File[]>([])
+  // A wine that already has a picture doesn't need label shots every time; they stay one tap away.
+  const [addLabel, setAddLabel] = useState(false)
   const [moments, setMoments] = useState<File[]>([])
   const [keepMoments, setKeepMoments] = useState<string[]>(e0?.momentPhotos ?? [])
   const [busy, setBusy] = useState(false)
@@ -202,7 +207,12 @@ export function LogWine({ editing }: { editing?: Checkin } = {}) {
         </div>
       </div>
 
-      {!editing && (
+      {!editing && (wine?.photos?.length ?? 0) > 0 && !addLabel && (
+        <button type="button" onClick={() => setAddLabel(true)} className="inline-flex items-center gap-1.5 text-sm font-semibold text-wine-700">
+          <Camera size={15} /> New label? Add a bottle photo
+        </button>
+      )}
+      {!editing && ((wine?.photos?.length ?? 0) === 0 || addLabel) && (
         <div>
           <span className="label">Bottle photos</span>
           <p className="mb-2 text-xs text-ink/55">Label shots. Your newest photo becomes the picture of this wine for everyone.</p>
@@ -228,7 +238,17 @@ export function LogWine({ editing }: { editing?: Checkin } = {}) {
 
       {last && !fromCellar && !byGlass && <p className="-mb-3 text-xs text-ink/55">Year, store and price filled in from your last bottle of this wine.</p>}
       <div className="grid grid-cols-2 gap-3">
-        {!fromCellar && <Field label="Year (vintage)"><input className="input" inputMode="numeric" pattern="[0-9]*" maxLength={4} placeholder="e.g. 2019" value={f.vintage} onChange={set('vintage')} /></Field>}
+        {!fromCellar && (knownYear && !changeYear ? (
+          <div>
+            <span className="label">Year (vintage)</span>
+            <p className="flex items-baseline gap-2 py-2.5">
+              <b className="text-base">{knownYear}</b>
+              <button type="button" className="text-sm font-semibold text-wine-700" onClick={() => setChangeYear(true)}>Change</button>
+            </p>
+          </div>
+        ) : (
+          <Field label="Year (vintage)"><input className="input" inputMode="numeric" pattern="[0-9]*" maxLength={4} placeholder="e.g. 2019" value={f.vintage} onChange={set('vintage')} autoFocus={changeYear} /></Field>
+        ))}
         <Field label="Date"><input className="input" type="date" value={f.drankAt} max={today()} onChange={set('drankAt')} /></Field>
         {fromCellar ? null : byGlass ? (
           <Field label="Bar or restaurant"><input className="input" placeholder="e.g. Café de Witte Aap" value={f.location} onChange={set('location')} /></Field>
