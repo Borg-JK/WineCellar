@@ -8,9 +8,10 @@ import { auth, db } from '../lib/firebase'
 import { getFriendCellar, getProfile, read, updateProfileDoc, uploadAvatar } from '../lib/db'
 import { computeBadges, computeStats } from '../lib/stats'
 import type { CellarItem, Checkin, UserProfile, Wine, WineSnap } from '../lib/types'
-import { cx, errMsg, euro, fmtDay, fmtScore, TYPE_COLOUR } from '../lib/util'
+import { cx, errMsg, fmtDay, fmtScore } from '../lib/util'
 import { checkinDefaults, useApp, useMe } from '../state/AppContext'
 import { CheckinCard } from '../components/CheckinCard'
+import { TasteStats } from '../components/TasteStats'
 import { WineRow } from '../components/WineCard'
 import { Avatar, Empty, ErrorNote, Field, FullSpinner, Sheet, Spinner, Score, Tabs } from '../components/ui'
 import { FriendButton } from './Friends'
@@ -62,7 +63,6 @@ export function Profile() {
   if (person === undefined) return <FullSpinner />
   if (person === null) return <Empty icon={<WineIcon size={26} />} title="User not found" />
 
-  const maxType = Math.max(1, ...stats.byType.map(([, n]) => n))
   const tabs = [
     ...(showsHistory ? [{ id: 'activity' as const, label: 'Activity' }, { id: 'wines' as const, label: 'Wines' }, { id: 'stats' as const, label: 'Taste' }, { id: 'badges' as const, label: 'Badges' }] : []),
     ...(showsCellar ? [{ id: 'cellar' as const, label: 'Cellar' }] : []),
@@ -114,31 +114,7 @@ export function Profile() {
           {shownTab === 'wines' && <TastedWines checkins={checkins} isMe={isMe} />}
 
           {shownTab === 'stats' && (stats.total === 0 ? <Empty icon={<WineIcon size={26} />} title="Log a few wines first">Your taste profile builds itself from your check-ins.</Empty> : (
-            <div className="space-y-4">
-              <section className="card space-y-2.5 p-4">
-                <h2 className="text-lg font-semibold">By type</h2>
-                {stats.byType.map(([t, n]) => (
-                  <div key={t} className="flex items-center gap-3 text-sm">
-                    <span className="w-20 capitalize">{t}</span>
-                    <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-sand"><div className="h-full rounded-full" style={{ width: `${(n / maxType) * 100}%`, background: TYPE_COLOUR[t] }} /></div>
-                    <span className="w-6 text-right tabular-nums text-ink/60">{n}</span>
-                  </div>
-                ))}
-              </section>
-              <div className="grid grid-cols-2 gap-3">
-                <TopList title="Top grapes" rows={stats.topGrapes} />
-                <TopList title="Top countries" rows={stats.topCountries} />
-              </div>
-              <TopList title="Favourite stores" rows={stats.topStores} />
-              {stats.best && (
-                <section className="card p-4">
-                  <h2 className="text-lg font-semibold">Highest rated</h2>
-                  <p className="mt-1 text-sm">{stats.best.wine.producer} {stats.best.wine.name}</p>
-                  <p className="mt-1.5"><Score value={stats.best.rating} /></p>
-                </section>
-              )}
-              {isMe && stats.spent > 0 && <p className="px-1 text-sm text-ink/60">Total spent on logged bottles: <b className="text-ink">{euro(stats.spent)}</b></p>}
-            </div>
+            <TasteStats stats={stats} isMe={isMe} />
           ))}
 
           {shownTab === 'badges' && (
@@ -242,17 +218,6 @@ function TastedWines({ checkins, isMe }: { checkins: Checkin[]; isMe: boolean })
   )
 }
 
-function TopList({ title, rows }: { title: string; rows: [string, number][] }) {
-  if (rows.length === 0) return null
-  return (
-    <section className="card p-4">
-      <h2 className="mb-2 text-base font-semibold">{title}</h2>
-      <ol className="space-y-1 text-sm">
-        {rows.map(([k, n]) => <li key={k} className="flex justify-between gap-2"><span className="truncate">{k}</span><span className="tabular-nums text-ink/50">{n}</span></li>)}
-      </ol>
-    </section>
-  )
-}
 
 function EditProfile({ open, onClose }: { open: boolean; onClose: () => void }) {
   const me = useMe()
